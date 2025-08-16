@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://bi2nl2axkmgti"]
+
+[ext_resource type="Script" uid="uid://cobp5av0nrgmt" path="res://qtes/bar/bar.gd" id="1_x6pak"]
+[ext_resource type="Texture2D" uid="uid://c5nrnsca8y4ad" path="res://qtes/bar/bar.png" id="2_dudyx"]
+[ext_resource type="Texture2D" uid="uid://c8a4mb2uw1j2o" path="res://qtes/v.png" id="2_x6pak"]
+
+[node name="bar" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_x6pak")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 2
+offset_right = 365.0
+offset_bottom = 38.0
+texture = ExtResource("2_dudyx")
+stretch_mode = 4
+
+[node name="arrow" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 10.0
+texture = ExtResource("2_x6pak")
+stretch_mode = 4

@@ -1,0 +1,114 @@
+[gd_scene load_steps=8 format=3 uid="uid://iaua2nua6yl7"]
+
+[ext_resource type="Script" uid="uid://uk5q7luey8mu" path="res://goliath/goliath.gd" id="1_kiuri"]
+[ext_resource type="PackedScene" uid="uid://ctfygqqgkycm5" path="res://goliath/goliath.blend" id="1_wm2af"]
+[ext_resource type="Texture2D" uid="uid://cu1q31sqr7qqp" path="res://goliath/eyes.png" id="3_mpjh2"]
+[ext_resource type="Script" uid="uid://by4pxt24sfw71" path="res://eyes.gd" id="4_dbwau"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kiuri"]
+radius = 0.228056
+height = 8.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wm2af"]
+radius = 0.601915
+height = 5.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kiuri"]
+radius = 1.5
+
+[node name="goliath" type="Node3D"]
+script = ExtResource("1_kiuri")
+
+[node name="goliath" parent="." instance=ExtResource("1_wm2af")]
+
+[node name="Skeleton3D" parent="goliath/Armature" index="0"]
+bones/0/position = Vector3(0, -0.184333, 0.0549734)
+bones/0/rotation = Quaternion(0.026844, -0.000928798, -0.0393895, 0.998863)
+bones/1/rotation = Quaternion(0.178596, 0.260697, -0.0489749, 0.947493)
+bones/2/rotation = Quaternion(-0.00677371, -0.188606, 0.0256744, 0.981694)
+bones/7/rotation = Quaternion(0.568738, -0.304856, -0.511799, 0.567153)
+bones/8/rotation = Quaternion(-0.28381, -0.00323027, -0.17722, 0.942356)
+bones/9/rotation = Quaternion(-0.345623, -0.00410508, -0.147156, 0.926754)
+bones/10/rotation = Quaternion(0.269685, 0.271507, -0.655478, 0.651078)
+bones/13/rotation = Quaternion(8.28388e-08, -8.98276e-08, -0.784691, 0.619888)
+bones/15/rotation = Quaternion(-2.01988e-08, -4.93136e-09, -0.737723, 0.675103)
+bones/16/rotation = Quaternion(-9.00037e-08, 8.1517e-08, -0.784691, 0.619888)
+bones/18/rotation = Quaternion(-1.7674e-08, 1.59776e-08, -0.737723, 0.675103)
+bones/19/rotation = Quaternion(-9.00037e-08, 8.1517e-08, -0.784691, 0.619888)
+bones/21/rotation = Quaternion(-1.7674e-08, 1.59776e-08, -0.737723, 0.675103)
+bones/23/rotation = Quaternion(0.589305, 0.0950095, 0.416132, 0.68595)
+bones/24/rotation = Quaternion(-0.0620302, 0.380687, 0.106772, 0.916422)
+bones/25/rotation = Quaternion(-0.140083, 0.397975, 0.151413, 0.893905)
+bones/26/rotation = Quaternion(0.322052, -0.20671, 0.499041, 0.777503)
+bones/29/rotation = Quaternion(5.47635e-08, 3.77381e-08, 0.765672, 0.643231)
+bones/31/rotation = Quaternion(-1.36402e-08, 3.86471e-08, 0.819336, 0.573314)
+bones/32/rotation = Quaternion(-1.37518e-07, -1.32649e-07, 0.765672, 0.643231)
+bones/34/rotation = Quaternion(-3.18271e-08, 3.86471e-08, 0.819336, 0.573314)
+bones/35/rotation = Quaternion(-1.37518e-07, -1.32649e-07, 0.765672, 0.643231)
+bones/37/rotation = Quaternion(-3.18271e-08, 3.86471e-08, 0.819336, 0.573314)
+bones/38/position = Vector3(-0.0107522, 0.035262, 1.0859)
+bones/38/rotation = Quaternion(0.632081, -0.215384, 0.224985, 0.709552)
+bones/39/position = Vector3(-0.0439396, 0.248523, 0.0604784)
+bones/39/rotation = Quaternion(-0.333767, -0.623377, -0.623377, 0.333768)
+bones/40/position = Vector3(0.0760908, -0.151992, 0.049403)
+bones/40/rotation = Quaternion(-0.143444, 0.692405, 0.692405, 0.143444)
+bones/42/position = Vector3(0.807681, -1.67211, -0.373057)
+bones/43/position = Vector3(-2.1608, 0.104808, 0.631308)
+bones/46/rotation = Quaternion(0.639445, 0.353942, 0.536596, -0.421783)
+bones/47/rotation = Quaternion(-0.511229, 0.123362, 0.199514, 0.826814)
+bones/48/rotation = Quaternion(-0.00400681, 0.000488012, 0.261109, 0.965301)
+bones/49/rotation = Quaternion(-0.0365428, -0.0211115, -0.403639, 0.913944)
+bones/50/rotation = Quaternion(-0.00469652, -0.00402143, -0.779761, 0.626047)
+bones/51/rotation = Quaternion(-0.639445, 0.353942, 0.536596, 0.421783)
+bones/52/rotation = Quaternion(-0.509054, 0.132052, 0.213569, 0.823295)
+bones/53/rotation = Quaternion(-0.00360619, -0.00181335, -0.571956, 0.820274)
+bones/54/rotation = Quaternion(-0.0263785, 0.0329801, 0.708196, 0.704751)
+bones/55/rotation = Quaternion(-0.00607688, 0.00114037, 0.363171, 0.931702)
+
+[node name="hair" parent="goliath/Armature/Skeleton3D" index="0"]
+transform = Transform3D(0.974056, 0.205711, 0.0943313, -0.153395, 0.906605, -0.393113, -0.166389, 0.368445, 0.914638, 0.46707, 2.05272, 0.774303)
+
+[node name="head_2" parent="goliath/Armature/Skeleton3D" index="1"]
+transform = Transform3D(0.974056, 0.205711, 0.0943313, -0.153395, 0.906605, -0.393113, -0.166389, 0.368445, 0.914638, 0.46707, 2.05272, 0.774303)
+
+[node name="Sprite3D" type="Sprite3D" parent="goliath/Armature/Skeleton3D/head_2" index="1"]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0.065, 0.47)
+shaded = true
+texture = ExtResource("3_mpjh2")
+hframes = 2
+script = ExtResource("4_dbwau")
+
+[node name="helmet" parent="goliath/Armature/Skeleton3D" index="2"]
+transform = Transform3D(0.974056, 0.205711, 0.0943313, -0.153395, 0.906605, -0.393113, -0.166389, 0.368445, 0.914638, 0.523392, 2.30095, 0.875181)
+
+[node name="spear_2" parent="goliath/Armature/Skeleton3D" index="3"]
+transform = Transform3D(0.965709, -0.127662, -0.226073, -0.251326, -0.241236, -0.937358, 0.0651279, 0.962033, -0.265049, 0.701168, 0.366742, -0.292535)
+
+[node name="spearhurt" type="Area3D" parent="goliath/Armature/Skeleton3D/spear_2" index="1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="goliath/Armature/Skeleton3D/spear_2/spearhurt"]
+transform = Transform3D(0.999998, -2.48622e-13, 2.4869e-13, 4.25372e-14, 1, -1.01863e-09, -4.26326e-14, 1.01863e-09, 1, -4.17233e-07, 4, -0.00103033)
+shape = SubResource("CapsuleShape3D_kiuri")
+
+[node name="chesthair" parent="goliath/Armature/Skeleton3D" index="4"]
+transform = Transform3D(0.858665, 0.257352, 0.443244, -0.0399548, 0.895781, -0.442697, -0.510978, 0.362419, 0.779458, 0.475483, 0.832418, 0.774066)
+
+[node name="straps" parent="goliath/Armature/Skeleton3D" index="5"]
+transform = Transform3D(0.858665, 0.257352, 0.443244, -0.0399548, 0.895781, -0.442697, -0.510978, 0.362419, 0.779458, 0.171761, 1.10983, 0.24199)
+
+[node name="AnimationPlayer" parent="goliath" index="1"]
+autoplay = "idle"
+
+[node name="collision" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("CapsuleShape3D_wm2af")
+
+[node name="feethurt" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="feethurt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_kiuri")
+
+[editable path="goliath"]

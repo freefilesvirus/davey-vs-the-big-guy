@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://bx3wv11uj1vcr"]
+
+[ext_resource type="Texture2D" uid="uid://buvn0dvphwx3j" path="res://qtes/circle/circle.png" id="1_6lg8i"]
+[ext_resource type="Script" uid="uid://c42m57sotg5pb" path="res://qtes/circle/circle.gd" id="2_vcnb2"]
+[ext_resource type="Texture2D" uid="uid://c8a4mb2uw1j2o" path="res://qtes/v.png" id="2_yip20"]
+
+[node name="circle" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 85.0
+offset_bottom = 72.0
+script = ExtResource("2_vcnb2")
+
+[node name="arrow" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 39.0
+offset_top = 36.0
+offset_right = 79.0
+offset_bottom = 76.0
+
+[node name="TextureRect" type="TextureRect" parent="arrow"]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -51.0
+offset_right = 8.0
+offset_bottom = -41.0
+texture = ExtResource("2_yip20")
+stretch_mode = 4
+
+[node name="circle" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 37.0
+offset_right = 80.0
+offset_bottom = 77.0
+
+[node name="TextureRect" type="TextureRect" parent="circle"]
+layout_mode = 0
+offset_left = -40.0
+offset_top = -37.0
+offset_right = 45.0
+offset_bottom = 35.0
+texture = ExtResource("1_6lg8i")
+stretch_mode = 4

@@ -1,0 +1,176 @@
+[gd_scene load_steps=9 format=3 uid="uid://o0qk7hp7uw14"]
+
+[ext_resource type="Script" uid="uid://m3cp7opq12xn" path="res://player/player.gd" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://feg7bys4vrnj" path="res://player/ui.gd" id="2_rkbax"]
+[ext_resource type="Texture2D" uid="uid://c5nrnsca8y4ad" path="res://qtes/bar/bar.png" id="3_g1dw6"]
+[ext_resource type="Texture2D" uid="uid://buvn0dvphwx3j" path="res://qtes/circle/circle.png" id="4_yw30f"]
+[ext_resource type="Texture2D" uid="uid://b43mvorp87mpa" path="res://qtes/swap/bar.png" id="5_qjkh3"]
+[ext_resource type="Texture2D" uid="uid://dl7qi4gm4s8j8" path="res://player/arm.png" id="6_boad6"]
+[ext_resource type="Texture2D" uid="uid://kqlnygk5ethu" path="res://player/player.png" id="6_g6k8r"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kqu6x"]
+
+[node name="player" type="CharacterBody3D"]
+script = ExtResource("1_oul6g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_kqu6x")
+
+[node name="pivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 2.98023e-08, 0, -2.98023e-08, 1, 0, 1, 4)
+
+[node name="RayCast3D" type="RayCast3D" parent="pivot"]
+enabled = false
+target_position = Vector3(0, 1.1, 4.4)
+
+[node name="ui" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_rkbax")
+
+[node name="bosshealth" type="ColorRect" parent="ui"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 656.0
+offset_right = 912.0
+offset_bottom = 672.0
+color = Color(0.215902, 0.215902, 0.215902, 1)
+
+[node name="bar" type="ColorRect" parent="ui/bosshealth"]
+layout_mode = 0
+offset_right = 864.0
+offset_bottom = 16.0
+color = Color(0.77, 0.212392, 0.1617, 1)
+
+[node name="health" type="ColorRect" parent="ui"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 316.0
+offset_bottom = 32.0
+color = Color(0.215902, 0.215902, 0.215902, 1)
+
+[node name="bar" type="ColorRect" parent="ui/health"]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 16.0
+color = Color(0.77, 0.212392, 0.1617, 1)
+
+[node name="stamina" type="ColorRect" parent="ui"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 48.0
+offset_right = 316.0
+offset_bottom = 64.0
+color = Color(0.215686, 0.215686, 0.215686, 1)
+
+[node name="neg" type="ColorRect" parent="ui/stamina"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_bottom = 16.0
+grow_horizontal = 0
+color = Color(0.136826, 0.136826, 0.136826, 1)
+
+[node name="bar" type="ColorRect" parent="ui/stamina"]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 16.0
+color = Color(0.316955, 0.584166, 0.352689, 1)
+
+[node name="critcount" type="Label" parent="ui"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.5
+offset_top = -11.5
+offset_right = 37.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "x0 CRITS!!"
+
+[node name="stamina" type="Timer" parent="."]
+one_shot = true
+
+[node name="layout" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Bar" type="Sprite2D" parent="layout"]
+position = Vector2(298, 474)
+texture = ExtResource("3_g1dw6")
+centered = false
+
+[node name="Circle" type="Sprite2D" parent="layout"]
+position = Vector2(689, 437)
+texture = ExtResource("4_yw30f")
+centered = false
+
+[node name="Circle2" type="Sprite2D" parent="layout"]
+position = Vector2(689, 342)
+texture = ExtResource("4_yw30f")
+centered = false
+
+[node name="Circle3" type="Sprite2D" parent="layout"]
+position = Vector2(688, 247)
+texture = ExtResource("4_yw30f")
+centered = false
+
+[node name="Bar2" type="Sprite2D" parent="layout"]
+position = Vector2(305, 521)
+texture = ExtResource("5_qjkh3")
+centered = false
+
+[node name="Bar3" type="Sprite2D" parent="layout"]
+position = Vector2(370, 519)
+texture = ExtResource("5_qjkh3")
+centered = false
+
+[node name="Bar4" type="Sprite2D" parent="layout"]
+position = Vector2(434, 519)
+texture = ExtResource("5_qjkh3")
+centered = false
+
+[node name="Bar5" type="Sprite2D" parent="layout"]
+position = Vector2(504, 520)
+texture = ExtResource("5_qjkh3")
+centered = false
+
+[node name="Circle4" type="Sprite2D" parent="layout"]
+position = Vector2(574, 532)
+texture = ExtResource("4_yw30f")
+centered = false
+
+[node name="arm" type="Sprite3D" parent="."]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 1.15, 0)
+billboard = 2
+shaded = true
+texture = ExtResource("6_boad6")
+hframes = 2
+
+[node name="player" type="Sprite3D" parent="."]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 1.15, 0)
+billboard = 2
+shaded = true
+texture = ExtResource("6_g6k8r")
+hframes = 7

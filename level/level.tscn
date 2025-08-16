@@ -1,0 +1,58 @@
+[gd_scene load_steps=8 format=3 uid="uid://crjhrrp76mvfc"]
+
+[ext_resource type="PackedScene" uid="uid://o0qk7hp7uw14" path="res://player/player.tscn" id="1_7lnir"]
+[ext_resource type="PackedScene" uid="uid://iaua2nua6yl7" path="res://goliath/goliath.tscn" id="2_5gx2l"]
+[ext_resource type="PackedScene" uid="uid://cwejfcq5w52g4" path="res://level/level.blend" id="3_qohg2"]
+[ext_resource type="Script" uid="uid://dt8jm50703ft8" path="res://level/killbox.gd" id="4_vkbyq"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qohg2"]
+radius = 9.30518
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ktfr2"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="Environment" id="Environment_vkbyq"]
+background_mode = 1
+background_color = Color(0.3634, 0.40526, 0.46, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.3, 0.34, 0.5, 1)
+ambient_light_sky_contribution = 0.0
+ssao_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.413816, 0.467245, 0.507228, 1)
+fog_density = 0.002
+
+[node name="level" type="Node3D"]
+
+[node name="player" parent="." instance=ExtResource("1_7lnir")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 4, 0)
+light_energy = 0.8
+
+[node name="goliath" parent="." instance=ExtResource("2_5gx2l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.5)
+
+[node name="level" parent="." instance=ExtResource("3_qohg2")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("CylinderShape3D_qohg2")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.57299, 0)
+shape = SubResource("BoxShape3D_ktfr2")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, 0)
+script = ExtResource("4_vkbyq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_ktfr2")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_vkbyq")

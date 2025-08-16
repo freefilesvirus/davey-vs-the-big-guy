@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://d0rtdv5t8l6ut"]
+
+[ext_resource type="Script" uid="uid://bgditjxbugppq" path="res://player/bullet.gd" id="1_1y6ct"]
+[ext_resource type="Texture2D" uid="uid://0exfxwarjh1k" path="res://player/rock.png" id="2_j40gx"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6bq6f"]
+radius = 0.2
+
+[node name="bullet" type="CharacterBody3D"]
+script = ExtResource("1_1y6ct")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_6bq6f")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+billboard = 1
+shaded = true
+texture = ExtResource("2_j40gx")

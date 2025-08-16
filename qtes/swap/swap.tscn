@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://dnd1pm06bgr35"]
+
+[ext_resource type="Script" uid="uid://do0ddcwewyy5h" path="res://qtes/swap/swap.gd" id="1_7selt"]
+[ext_resource type="Texture2D" uid="uid://dufecxqj0eytm" path="res://qtes/swap/top.png" id="2_7selt"]
+[ext_resource type="Texture2D" uid="uid://bpjqnb4fnr4wk" path="res://qtes/swap/bottom.png" id="3_4ckyn"]
+[ext_resource type="Texture2D" uid="uid://b43mvorp87mpa" path="res://qtes/swap/bar.png" id="4_y34ug"]
+[ext_resource type="Texture2D" uid="uid://c8a4mb2uw1j2o" path="res://qtes/v.png" id="5_7selt"]
+
+[node name="swap" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_7selt")
+metadata/_custom_type_script = "uid://bp47orcok35fw"
+
+[node name="top" type="TextureRect" parent="."]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 33.0
+offset_bottom = 101.0
+texture = ExtResource("2_7selt")
+stretch_mode = 4
+
+[node name="bottom" type="TextureRect" parent="."]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 33.0
+offset_bottom = 101.0
+texture = ExtResource("3_4ckyn")
+stretch_mode = 4
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 33.0
+offset_bottom = 101.0
+texture = ExtResource("4_y34ug")
+stretch_mode = 4
+
+[node name="arrow" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 83.0
+offset_right = 62.0
+offset_bottom = 93.0
+rotation = 1.5708
+texture = ExtResource("5_7selt")
+stretch_mode = 4
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.2
+autostart = true
