@@ -97,7 +97,7 @@ var hurtSounds:=[
 var winSound:=preload("res://secrt.mp3")
 var loseSound:=preload("res://qtes/bigfail.mp3")
 
-var swingSound:=preload("res://player/swing.wav")
+var swingSound:=preload("res://player/swing.mp3")
 
 
 func _ready()->void:

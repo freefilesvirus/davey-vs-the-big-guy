@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://crjhrrp76mvfc"]
+[gd_scene load_steps=13 format=3 uid="uid://crjhrrp76mvfc"]
 
 [ext_resource type="PackedScene" uid="uid://o0qk7hp7uw14" path="res://player/player.tscn" id="1_7lnir"]
 [ext_resource type="PackedScene" uid="uid://iaua2nua6yl7" path="res://goliath/goliath.tscn" id="2_5gx2l"]
@@ -21,6 +21,30 @@ ssao_enabled = true
 fog_enabled = true
 fog_light_color = Color(0.413816, 0.467245, 0.507228, 1)
 fog_density = 0.002
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vkbyq"]
+emission_shape_offset = Vector3(0, 15.525, 0)
+emission_shape = 3
+emission_box_extents = Vector3(10, 1, 10)
+gravity = Vector3(0, -3, 0)
+
+[sub_resource type="Gradient" id="Gradient_vkbyq"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ktfr2"]
+gradient = SubResource("Gradient_vkbyq")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.742424, 0.359848)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_44x8d"]
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("GradientTexture2D_ktfr2")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_ivpvi"]
+material = SubResource("StandardMaterial3D_44x8d")
 
 [node name="level" type="Node3D"]
 
@@ -56,3 +80,11 @@ shape = SubResource("BoxShape3D_ktfr2")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_vkbyq")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+transform = Transform3D(2.74197, 0, 0, 0, 1, 0, 0, 0, 2.48036, 0, 2.90243, 0)
+amount = 96
+lifetime = 4.0
+preprocess = 10.0
+process_material = SubResource("ParticleProcessMaterial_vkbyq")
+draw_pass_1 = SubResource("QuadMesh_ivpvi")
